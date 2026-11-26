@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161616">
+<title>Học Cấp Tốc 11 — Chọn môn ôn tập</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0d0d0d;--panel:#161616;--line:#2c2c2c;--text:#ececec;--muted:#9a9a9a;--mint:#34d399}
+*,*:before,*:after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;animation:none!important;transition:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;min-height:100vh}
+.app{max-width:1000px;margin:auto;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(30px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--mint);color:#052e1f;display:grid;place-items:center;font-weight:900;font-size:20px}
+.top h1{font-size:19px;margin:0;font-weight:900}.top small{color:var(--muted);font-size:11px}
+.hero{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:26px;margin-bottom:22px}
+.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.hero h2{font-size:clamp(24px,4vw,34px);margin:10px 0 8px;line-height:1.25}.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;max-width:560px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.sec h3{margin:0;font-size:16px}
+.tag{font-size:11px;padding:6px 10px;border-radius:99px;color:var(--mint);background:#34d39922;border:1px solid #34d39966;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;outline:none}
+.card.ready:hover{border-color:var(--mint)}
+.card .badge{width:42px;height:42px;border-radius:12px;background:#222;color:#bbb;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:12px}
+.card.ready .badge{background:var(--mint);color:#052e1f}
+.card h4{margin:0 0 6px;font-size:15px}.card p{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.6;min-height:38px}
+.state{font-size:11px;font-weight:800;color:var(--mint)}.card.soon{opacity:.55;cursor:default}.card.soon .state{color:var(--muted)}
+.foot{margin-top:24px;color:#6b6b6b;font-size:11px;text-align:center}
+@media(max-width:780px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.app{padding-left:14px;padding-right:14px}.grid{grid-template-columns:1fr}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo">11</div><div><h1>Học Cấp Tốc <span style="color:var(--mint)">11</span></h1><small>CHỌN MÔN · ÔN TẬP · TỰ TIN KIỂM TRA</small></div></header>
+<section class="hero"><div class="eyebrow">Cuối kì I · 2026–2027</div><h2>Chọn môn để bắt đầu ôn</h2><p>Mỗi môn là một bộ đề cương riêng với trắc nghiệm, đúng / sai, trả lời ngắn và kiểm tra thử.</p></section>
+<div class="sec"><h3>Danh sách môn học</h3><span class="tag" id="count"></span></div>
+<main class="grid" id="grid"></main>
+<div class="foot">Các môn khác sẽ được thêm khi có đề cương.</div>
+</div>
+<script>
+const subjects=[
+{n:"Vật Lý",b:"Lý",d:"Sóng cơ, giao thoa, sóng điện từ, sóng dừng. 40 trắc nghiệm, 7 đúng / sai, 12 trả lời ngắn.",url:"https://claude.ai/artifact/6HWsL57wSrQiy2KBNUJ4Zq"}
+];
+const g=document.getElementById("grid");
+g.innerHTML=subjects.map(s=>s.url
+?`<a class="card ready" href="${s.url}" target="_blank" rel="noopener"><div class="badge">${s.b}</div><h4>${s.n}</h4><p>${s.d}</p><span class="state">Vào ôn tập →</span></a>`
+:`<div class="card soon"><div class="badge">${s.b}</div><h4>${s.n}</h4><p>${s.d}</p><span class="state">Sắp có</span></div>`).join("");
+document.getElementById("count").textContent=subjects.length+" môn";
+</script>
+</body>
+</html>
